@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entdecke die faszinierende Welt der Honigbienen und erfahre, wie aus Blütennektar köstlicher Honig entsteht.">
+  <title>Honig – Die Welt der Bienen</title>
+  <style>
+    :root{--honey:#e5a900;--gold:#f5c84c;--ink:#29251d;--cream:#fff9eb;--muted:#756c5b;--green:#536747}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,249,235,.95);backdrop-filter:blur(10px);border-bottom:1px solid #eadfca}
+    nav{max-width:1100px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-size:1.35rem;font-weight:800;letter-spacing:.3px;color:var(--ink);text-decoration:none}.brand span{color:var(--honey)}
+    nav ul{display:flex;gap:24px;list-style:none;padding:0;margin:0}nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}nav a:hover{color:#b47e00}
+    .hero{background:linear-gradient(115deg,rgba(35,31,22,.82),rgba(35,31,22,.25)),url('https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=1800&q=85') center/cover;min-height:570px;display:flex;align-items:center;color:white}
+    .hero-inner{max-width:1100px;width:100%;margin:auto;padding:85px 22px}.eyebrow{text-transform:uppercase;letter-spacing:3px;font-weight:700;color:#ffd86c;font-size:.8rem}
+    h1{font-size:clamp(2.8rem,7vw,5.5rem);line-height:1.05;max-width:700px;margin:15px 0 22px}.hero p{font-size:1.2rem;max-width:570px;color:#fff9e9}
+    .button{display:inline-block;margin-top:18px;background:var(--gold);color:#29251d;padding:13px 23px;border-radius:30px;text-decoration:none;font-weight:800;transition:.2s}.button:hover{transform:translateY(-2px);background:#ffda70}
+    section{padding:78px 22px}.wrap{max-width:1100px;margin:auto}.section-tag{color:#a87900;font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}
+    h2{font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:9px 0 18px} .intro{max-width:720px;color:var(--muted);font-size:1.08rem}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:35px}.card{background:white;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(54,43,20,.07)}.card img{width:100%;height:205px;object-fit:cover;display:block}.card-body{padding:22px}.card h3{margin:0 0 8px;font-size:1.25rem}.card p{margin:0;color:var(--muted)}
+    .process{background:#f3ead7}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:35px}.step{background:var(--cream);padding:23px;border-radius:16px;border:1px solid #e9ddc5}.number{width:38px;height:38px;border-radius:50%;background:var(--honey);display:grid;place-items:center;font-weight:900;margin-bottom:13px}.step h3{margin:0 0 8px}.step p{margin:0;color:var(--muted);font-size:.95rem}
+    .fact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.fact img{width:100%;height:370px;object-fit:cover;border-radius:22px}.fact-list{padding:0;list-style:none}.fact-list li{padding:12px 0;border-bottom:1px solid #e8ddc9}.fact-list strong{color:#9b7000}
+    .cta{background:var(--green);color:white;text-align:center}.cta p{max-width:650px;margin:0 auto;color:#e8eddf}.cta h2{color:white}
+    footer{background:#29251d;color:#e8dfce;padding:27px 22px;text-align:center;font-size:.9rem}footer p{margin:4px}
+    @media(max-width:760px){nav{align-items:flex-start;flex-direction:column;gap:8px}nav ul{gap:15px;flex-wrap:wrap}.hero{min-height:510px}.cards{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.fact{grid-template-columns:1fr}.fact img{height:280px}section{padding:58px 20px}}
+    @media(max-width:430px){nav ul{gap:11px}nav a{font-size:.88rem}.steps{grid-template-columns:1fr}.hero-inner{padding-top:65px;padding-bottom:65px}}
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Hauptnavigation">
+      <a class="brand" href="#">🍯 HONIG<span>.</span></a>
+      <ul>
+        <li><a href="#bienen">Die Bienen</a></li>
+        <li><a href="#honig">Honigproduktion</a></li>
+        <li><a href="#wissen">Schon gewusst?</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Kleine Tiere. Große Leistung.</div>
+        <h1>Ein Wunder der Natur – von der Blüte ins Glas.</h1>
+        <p>Honig ist viel mehr als ein süßer Brotaufstrich. Hinter jedem Glas steckt die beeindruckende Arbeit tausender Bienen.</p>
+        <a class="button" href="#honig">Entdecke die Honigwelt</a>
+      </div>
+    </section>
+
+    <section id="bienen">
+      <div class="wrap">
+        <div class="section-tag">Das Leben im Bienenstock</div>
+        <h2>Ein Volk, eine gemeinsame Aufgabe.</h2>
+        <p class="intro">Honigbienen leben in einem faszinierenden Sozialstaat. Jede Biene erfüllt bestimmte Aufgaben – gemeinsam sorgen sie für den Fortbestand ihres Volkes.</p>
+        <div class="cards">
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80" alt="Honigbienen auf einer Wabe">
+            <div class="card-body"><h3>Die Arbeiterinnen</h3><p>Sie sammeln Nektar und Pollen, pflegen die Brut, bauen Waben und halten den Bienenstock sauber.</p></div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=80" alt="Biene auf einer Blüte">
+            <div class="card-body"><h3>Die Königin</h3><p>Sie ist das einzige voll entwickelte Weibchen, das im Volk regelmäßig Eier legt und so für Nachwuchs sorgt.</p></div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1471943311424-646960669fbc?auto=format&fit=crop&w=900&q=80" alt="Bienenwabe mit goldgelbem Honig">
+            <div class="card-body"><h3>Die Drohnen</h3><p>Die männlichen Bienen heißen Drohnen. Ihre wichtigste Aufgabe ist die Begattung junger Königinnen.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="honig">
+      <div class="wrap">
+        <div class="section-tag">Vom Nektar zum Honig</div>
+        <h2>So entsteht unser Honig.</h2>
+        <p class="intro">Die Herstellung von Honig ist Teamarbeit: Bienen sammeln Blütennektar, verarbeiten ihn im Stock und lagern ihn als Vorrat ein.</p>
+        <div class="steps">
+          <article class="step"><div class="number">1</div><h3>Sammeln</h3><p>Die Sammelbienen fliegen Blüten an und nehmen mit ihrem Rüssel Nektar auf. Dabei bestäuben sie viele Pflanzen.</p></article>
+          <article class="step"><div class="number">2</div><h3>Weitergeben</h3><p>Im Bienenstock geben sie den Nektar an Stockbienen weiter. Enzyme verändern dabei seine Zusammensetzung.</p></article>
+          <article class="step"><div class="number">3</div><h3>Trocknen</h3><p>Durch häufiges Umlagern und Fächeln mit den Flügeln verdunstet Wasser. Der Nektar wird dickflüssiger.</p></article>
+          <article class="step"><div class="number">4</div><h3>Verdeckeln</h3><p>Ist der Honig reif, verschließen die Bienen die gefüllten Wabenzellen mit einem dünnen Wachsdeckel.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="wissen">
+      <div class="wrap fact">
+        <div>
+          <div class="section-tag">Kleine Honig-Fakten</div>
+          <h2>Beeindruckende Bestäuber.</h2>
+          <p class="intro">Bienen sind nicht nur Honigproduzenten. Als Bestäuber leisten sie einen wichtigen Beitrag zur Vielfalt unserer Pflanzenwelt und zur Ernte vieler Nutzpflanzen.</p>
+          <ul class="fact-list">
+            <li><strong>Orientierung:</strong> Bienen können sich mithilfe der Sonne und ihres Orientierungssinns zurechtfinden.</li>
+            <li><strong>Kommunikation:</strong> Mit dem Schwänzeltanz zeigen sie anderen Bienen, wo Futter zu finden ist.</li>
+            <li><strong>Vorrat:</strong> Honig dient dem Bienenvolk als energiereiche Nahrung, besonders in Zeiten ohne Blüten.</li>
+            <li><strong>Bestäubung:</strong> Beim Blütenbesuch übertragen Bienen Pollen und ermöglichen so die Bildung vieler Früchte und Samen.</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1100&q=85" alt="Bunte Blüten als Nahrungsquelle für Bienen">
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <div class="section-tag" style="color:#f7d36b">Schütze die Bienen</div>
+        <h2>Ein bienenfreundlicher Garten hilft.</h2>
+        <p>Pflanze heimische, möglichst ungefüllte Blüten, verzichte auf unnötige Pflanzenschutzmittel und biete vom Frühjahr bis in den Herbst Nahrung an. So kannst du Bienen und anderen Bestäubern helfen.</p>
+        <a class="button" href="#bienen">Mehr über Bienen erfahren</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>HONIG.</strong> – Einblicke in die faszinierende Welt der Bienen</p>
+    <p>Mit Liebe zur Natur und zum Handwerk.</p>
+  </footer>
+</body>
+</html>
