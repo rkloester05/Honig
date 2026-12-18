@@ -65,11 +65,33 @@ function finishGame(title){clearInterval(timer);panel.innerHTML='<div style="tex
 document.querySelectorAll(".game-card").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.game)));
 function render(){clearInterval(timer);if(mode==="recognize")recognize();if(mode==="match")match();if(mode==="truefalse")truefalse();if(mode==="challenge")challenge()}
 function recognize(){
-if(round>=recognizeOrder.length){finishGame("Formen-Detektiv abgeschlossen!");return}
-answered=false;const item=recognizeOrder[round];const opts=shuffle([item,...shuffle(forms.map((f,i)=>i).filter(i=>i!==item)).slice(0,3)]);
-panel.innerHTML='<div class="panel-top"><b>🔎 Formen-Detektiv</b><span class="pill">Frage '+(round+1)+' von 4 · +10 Punkte</span></div>'+progress(round,4)+'<div class="question">Welche Formveränderung siehst du an der blau markierten Stelle?</div><div class="visual">'+blockShape(item)+'</div><div class="choices">'+opts.map(i=>'<button type="button" class="choice" data-i="'+i+'">'+forms[i].name+'</button>').join('')+'</div><div id="feedback"></div><div class="actions"><button type="button" class="primary" id="next" disabled>Weiter →</button></div>';
-const nextBtn=panel.querySelector('#next');panel.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>{if(answered)return;answered=true;const correct=Number(btn.dataset.i)===item;btn.classList.add(correct?'correct':'wrong');if(!correct)panel.querySelector('.choice[data-i="'+item+'"]').classList.add('correct');if(correct)addScore(10);panel.querySelector('#feedback').innerHTML='<div class="feedback '+(correct?'good':'bad')+'">'+(correct?'Richtig! +10 Punkte.':'Richtig ist: '+forms[item].name+'.')+'<br>'+forms[item].desc+'</div>';nextBtn.disabled=false}));
-nextBtn.addEventListener('click',()=>{if(!answered)return;round++;recognize()});
+const total=4;
+if(round>=total){finishGame("Formen-Detektiv abgeschlossen!");return}
+answered=false;
+const item=recognizeOrder[round];
+if(typeof item!=="number" || !forms[item]){finishGame("Formen-Detektiv abgeschlossen!");return}
+const opts=shuffle([item,...shuffle(forms.map((f,i)=>i).filter(i=>i!==item)).slice(0,3)]);
+panel.innerHTML='<div class="panel-top"><b>🔎 Formen-Detektiv</b><span class="pill">Frage '+(round+1)+' von '+total+' · +10 Punkte</span></div>'+progress(round,total)+'<div class="question">Welche Formveränderung siehst du an der blau markierten Stelle?</div><div class="visual">'+blockShape(item)+'</div><div class="choices">'+opts.map(i=>'<button type="button" class="choice" data-i="'+i+'">'+forms[i].name+'</button>').join('')+'</div><div id="feedback"></div><div class="actions"><button type="button" class="primary" id="next" disabled>Weiter →</button></div>';
+const nextBtn=panel.querySelector('#next');
+panel.querySelectorAll('.choice').forEach(btn=>{
+btn.onclick=()=>{
+if(answered)return;
+answered=true;
+const correct=Number(btn.dataset.i)===item;
+btn.classList.add(correct?'correct':'wrong');
+const correctBtn=panel.querySelector('.choice[data-i="'+item+'"]');
+if(!correct && correctBtn)correctBtn.classList.add('correct');
+if(correct)addScore(10);
+panel.querySelector('#feedback').innerHTML='<div class="feedback '+(correct?'good':'bad')+'">'+(correct?'Richtig! +10 Punkte.':'Richtig ist: '+forms[item].name+'.')+'<br>'+forms[item].desc+'</div>';
+nextBtn.disabled=false;
+};
+});
+nextBtn.onclick=()=>{
+if(!answered || nextBtn.disabled)return;
+nextBtn.disabled=true;
+round=round+1;
+recognize();
+};
 }
 function match(){
 const ids=matchIds,left=shuffle(ids),right=shuffle(ids);
