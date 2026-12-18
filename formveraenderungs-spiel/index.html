@@ -97,12 +97,6 @@ panel.querySelectorAll('.choice').forEach(btn=>btn.onclick=()=>answer(Number(btn
 nextBtn.onclick=()=>{if(!answered)return;nextBtn.disabled=true;round++;blitz()};
 startTimer(()=>answer(null,true));
 }
-function match(){
-const ids=matchIds,left=shuffle(ids),right=shuffle(ids);
-panel.innerHTML='<div class="panel-top"><b>🧩 Begriff-Puzzle</b><span class="pill">4 Paare · +5 Punkte je Paar</span></div><p class="muted">Ordne vier Fachwörter den passenden Erklärungen zu.</p>'+progress(matched.size,4)+'<div class="match-list"><div class="match-col" id="left">'+left.map(i=>'<button class="match-item" data-id="'+i+'">'+forms[i].symbol+' &nbsp;'+forms[i].name+'</button>').join('')+'</div><div class="match-col" id="right">'+right.map(i=>'<button class="match-item" data-id="'+i+'">'+forms[i].desc+'</button>').join('')+'</div></div><div id="feedback"></div>';
-panel.querySelectorAll("#left button").forEach(b=>b.onclick=()=>{if(matched.has(+b.dataset.id))return;selectedLeft=+b.dataset.id;panel.querySelectorAll("#left button").forEach(x=>x.classList.toggle("selected",x===b))});
-panel.querySelectorAll("#right button").forEach(b=>b.onclick=()=>{if(selectedLeft===null||matched.has(+b.dataset.id))return;const id=+b.dataset.id;if(id===selectedLeft){matched.add(id);addScore(5);panel.querySelector('#left [data-id="'+id+'"]').className="match-item done";b.className="match-item done";document.getElementById("feedback").innerHTML='<div class="feedback good">Richtig zugeordnet! +5 Punkte.</div>';selectedLeft=null;panel.querySelectorAll("#left .selected").forEach(x=>x.classList.remove("selected"));if(matched.size===4)finishGame("Begriff-Puzzle geschafft!")}else{document.getElementById("feedback").innerHTML='<div class="feedback bad">Das passt noch nicht. Versuche es erneut.</div>'}});
-}
 function truefalse(){
 if(round>=truefalseOrder.length){finishGame("Richtig-oder-falsch-Runde geschafft!");return}
 answered=false;const s=statements[truefalseOrder[round]];
