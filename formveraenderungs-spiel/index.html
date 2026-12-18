@@ -44,7 +44,7 @@ const statements=[
 ["Eine Außenrundung macht eine äußere Kante scharfkantiger.",false,"Eine Außenrundung rundet die äußere Kante ab."],
 ["Eine Stufe erzeugt einen Absatz zwischen zwei Flächen.",true,"Richtig: Zwei Flächen liegen auf unterschiedlichen Höhen."]
 ];
-let score=0,mode="recognize",round=0,answered=false,selectedLeft=null,matched=new Set(),timer=null,timeLeft=30,challengeOrder=[];
+let score=0,mode="recognize",round=0,answered=false,selectedLeft=null,matched=new Set(),timer=null,timeLeft=30,challengeOrder=[],recognizeOrder=[],truefalseOrder=[],matchIds=[];
 const panel=document.getElementById("panel");
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function addScore(n){score+=n;document.getElementById("scoreTop").textContent=score}
@@ -56,61 +56,44 @@ switch(kind){
 case 0:extra='<path d="M65 35 L95 35 L65 65 Z" fill="#4779e6" stroke="#30445f" stroke-width="2"/>';break;
 case 1:extra='<path d="M65 35 H180 V75 H325 V165 H65 Z" fill="#dbe5f2" stroke="#30445f" stroke-width="3"/><path d="M180 35 V75 H325" fill="none" stroke="#4779e6" stroke-width="8"/>';break;
 case 2:extra='<rect x="165" y="70" width="65" height="65" fill="#f5f8fc" stroke="#4779e6" stroke-width="4"/>';break;
-case 3:extra='<rect x="65" y="35" width="260" height="130" fill="#dbe5f2" stroke="#30445f" stroke-width="3"/><path d="M135 35 V85 Q135 100 150 100 H205 V35 Z" fill="#f5f8fc" stroke="#30445f" stroke-width="2"/><path d="M135 85 Q135 100 150 100" fill="none" stroke="#4779e6" stroke-width="7"/>';break;
-case 4:extra='<path d="M65 35 H295 Q325 35 325 65 V165 H65 Z" fill="#dbe5f2" stroke="#30445f" stroke-width="3"/><path d="M295 35 Q325 35 325 65" fill="none" stroke="#4779e6" stroke-width="7"/>';break;
+case 3:common='';extra='<path d="M65 35 H180 V65 Q180 80 195 80 H325 V165 H65 Z" fill="#dbe5f2" stroke="#30445f" stroke-width="3"/><path d="M180 65 Q180 80 195 80" fill="none" stroke="#4779e6" stroke-width="7"/>';break;
+case 4:common='';extra='<path d="M65 35 H295 Q325 35 325 65 V165 H65 Z" fill="#dbe5f2" stroke="#30445f" stroke-width="3"/><path d="M295 35 Q325 35 325 65" fill="none" stroke="#4779e6" stroke-width="7"/>';break;
 case 5:extra='<rect x="65" y="35" width="260" height="130" fill="#dbe5f2" stroke="#30445f" stroke-width="3"/><path d="M145 35 V90 H245 V35" fill="none" stroke="#4779e6" stroke-width="9"/>';break;
 case 6:extra='<circle cx="195" cy="100" r="34" fill="#f5f8fc" stroke="#4779e6" stroke-width="5"/><ellipse cx="195" cy="100" rx="34" ry="12" fill="none" stroke="#30445f" stroke-width="2" opacity=".45"/>';break;
 }
 return '<svg viewBox="0 0 390 200" role="img" aria-label="Schematische Werkstückzeichnung">'+common+extra+'<text x="195" y="190" font-size="11" text-anchor="middle" fill="#68758a">Schematische Darstellung</text></svg>';
 }
-function setMode(m){mode=m;round=0;answered=false;selectedLeft=null;matched=new Set();clearInterval(timer);document.querySelectorAll(".game-card").forEach(b=>b.classList.toggle("active",b.dataset.game===m));render()}
+function setMode(m){mode=m;round=0;answered=false;selectedLeft=null;matched=new Set();recognizeOrder=shuffle([...Array(forms.length).keys()]).slice(0,4);truefalseOrder=shuffle([...Array(statements.length).keys()]).slice(0,4);challengeOrder=shuffle([...Array(forms.length).keys()]).slice(0,4);matchIds=shuffle([...Array(forms.length).keys()]).slice(0,4);clearInterval(timer);document.querySelectorAll(".game-card").forEach(b=>b.classList.toggle("active",b.dataset.game===m));render()}
+function finishGame(title){clearInterval(timer);panel.innerHTML='<div style="text-align:center;padding:35px 10px"><div style="font-size:3rem">🎉</div><h2>'+title+'</h2><p class="muted">Du hast die vier Auffrischungsfragen geschafft. Gut gemacht!</p><p><b>Dein Punktestand: '+score+'</b></p><button class="primary" id="again">Noch einmal spielen</button></div>';document.getElementById('again').onclick=()=>setMode(mode)}
 document.querySelectorAll(".game-card").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.game)));
 function render(){clearInterval(timer);if(mode==="recognize")recognize();if(mode==="match")match();if(mode==="truefalse")truefalse();if(mode==="challenge")challenge()}
 function recognize(){
-answered=false;
-const item=round%forms.length;
-const opts=shuffle([item,...shuffle(forms.map((f,i)=>i).filter(i=>i!==item)).slice(0,3)]);
-panel.innerHTML='<div class="panel-top"><b>🔎 Formen-Detektiv</b><span class="pill">Aufgabe '+(round+1)+' · +10 Punkte</span></div>'+progress(round%7,7)+'<div class="question">Welche Formveränderung siehst du an der blau markierten Stelle?</div><div class="visual">'+blockShape(item)+'</div><div class="choices">'+opts.map(i=>'<button type="button" class="choice" data-i="'+i+'">'+forms[i].name+'</button>').join('')+'</div><div id="feedback"></div><div class="actions"><button type="button" class="primary" id="next" disabled>Weiter →</button></div>';
-const nextBtn=panel.querySelector('#next');
-panel.querySelectorAll('.choice').forEach(btn=>{
-btn.addEventListener('click',()=>{
-if(answered)return;
-answered=true;
-const correct=Number(btn.dataset.i)===item;
-btn.classList.add(correct?'correct':'wrong');
-if(!correct)panel.querySelector('.choice[data-i="'+item+'"]').classList.add('correct');
-if(correct)addScore(10);
-panel.querySelector('#feedback').innerHTML='<div class="feedback '+(correct?'good':'bad')+'">'+(correct?'Richtig! +10 Punkte.':'Noch nicht ganz. Richtig ist: '+forms[item].name+'.')+'<br>'+forms[item].desc+'</div>';
-nextBtn.disabled=false;
-nextBtn.textContent='Nächste Aufgabe →';
-});
-});
-nextBtn.addEventListener('click',(event)=>{
-event.preventDefault();
-if(!answered)return;
-round++;
-recognize();
-});
+if(round>=recognizeOrder.length){finishGame("Formen-Detektiv abgeschlossen!");return}
+answered=false;const item=recognizeOrder[round];const opts=shuffle([item,...shuffle(forms.map((f,i)=>i).filter(i=>i!==item)).slice(0,3)]);
+panel.innerHTML='<div class="panel-top"><b>🔎 Formen-Detektiv</b><span class="pill">Frage '+(round+1)+' von 4 · +10 Punkte</span></div>'+progress(round,4)+'<div class="question">Welche Formveränderung siehst du an der blau markierten Stelle?</div><div class="visual">'+blockShape(item)+'</div><div class="choices">'+opts.map(i=>'<button type="button" class="choice" data-i="'+i+'">'+forms[i].name+'</button>').join('')+'</div><div id="feedback"></div><div class="actions"><button type="button" class="primary" id="next" disabled>Weiter →</button></div>';
+const nextBtn=panel.querySelector('#next');panel.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>{if(answered)return;answered=true;const correct=Number(btn.dataset.i)===item;btn.classList.add(correct?'correct':'wrong');if(!correct)panel.querySelector('.choice[data-i="'+item+'"]').classList.add('correct');if(correct)addScore(10);panel.querySelector('#feedback').innerHTML='<div class="feedback '+(correct?'good':'bad')+'">'+(correct?'Richtig! +10 Punkte.':'Richtig ist: '+forms[item].name+'.')+'<br>'+forms[item].desc+'</div>';nextBtn.disabled=false}));
+nextBtn.addEventListener('click',()=>{if(!answered)return;round++;recognize()});
 }
 function match(){
-const left=shuffle(forms.map((f,i)=>i)),right=shuffle(forms.map((f,i)=>i));
-panel.innerHTML='<div class="panel-top"><b>🧩 Begriff-Puzzle</b><span class="pill">7 Paare · +5 Punkte je Paar</span></div><p class="muted">Tippe zuerst links auf ein Fachwort. Tippe danach rechts auf die passende Erklärung.</p>'+progress(matched.size,7)+'<div class="match-list"><div class="match-col" id="left">'+left.map(i=>'<button class="match-item" data-id="'+i+'">'+forms[i].symbol+' &nbsp;'+forms[i].name+'</button>').join('')+'</div><div class="match-col" id="right">'+right.map(i=>'<button class="match-item" data-id="'+i+'">'+forms[i].desc+'</button>').join('')+'</div></div><div id="feedback"></div><div class="actions"><button class="secondary" id="reset">Neu mischen</button></div>';
+const ids=matchIds,left=shuffle(ids),right=shuffle(ids);
+panel.innerHTML='<div class="panel-top"><b>🧩 Begriff-Puzzle</b><span class="pill">4 Paare · +5 Punkte je Paar</span></div><p class="muted">Ordne vier Fachwörter den passenden Erklärungen zu.</p>'+progress(matched.size,4)+'<div class="match-list"><div class="match-col" id="left">'+left.map(i=>'<button class="match-item" data-id="'+i+'">'+forms[i].symbol+' &nbsp;'+forms[i].name+'</button>').join('')+'</div><div class="match-col" id="right">'+right.map(i=>'<button class="match-item" data-id="'+i+'">'+forms[i].desc+'</button>').join('')+'</div></div><div id="feedback"></div>';
 panel.querySelectorAll("#left button").forEach(b=>b.onclick=()=>{if(matched.has(+b.dataset.id))return;selectedLeft=+b.dataset.id;panel.querySelectorAll("#left button").forEach(x=>x.classList.toggle("selected",x===b))});
-panel.querySelectorAll("#right button").forEach(b=>b.onclick=()=>{if(selectedLeft===null||matched.has(+b.dataset.id))return;const id=+b.dataset.id;if(id===selectedLeft){matched.add(id);addScore(5);panel.querySelector('#left [data-id="'+id+'"]').className="match-item done";b.className="match-item done";document.getElementById("feedback").innerHTML='<div class="feedback good">Richtig zugeordnet! +5 Punkte.</div>';selectedLeft=null;panel.querySelectorAll("#left .selected").forEach(x=>x.classList.remove("selected"));if(matched.size===7)document.getElementById("feedback").innerHTML='<div class="feedback good">🎉 Alle Begriffe richtig zugeordnet! Stark gemacht.</div>'}else{document.getElementById("feedback").innerHTML='<div class="feedback bad">Das passt noch nicht. Lies die Erklärung genau und versuche es erneut.</div>'}});document.getElementById("reset").onclick=()=>{matched=new Set();selectedLeft=null;render()};
+panel.querySelectorAll("#right button").forEach(b=>b.onclick=()=>{if(selectedLeft===null||matched.has(+b.dataset.id))return;const id=+b.dataset.id;if(id===selectedLeft){matched.add(id);addScore(5);panel.querySelector('#left [data-id="'+id+'"]').className="match-item done";b.className="match-item done";document.getElementById("feedback").innerHTML='<div class="feedback good">Richtig zugeordnet! +5 Punkte.</div>';selectedLeft=null;panel.querySelectorAll("#left .selected").forEach(x=>x.classList.remove("selected"));if(matched.size===4)finishGame("Begriff-Puzzle geschafft!")}else{document.getElementById("feedback").innerHTML='<div class="feedback bad">Das passt noch nicht. Versuche es erneut.</div>'}});
 }
 function truefalse(){
-const item=round%statements.length,s=statements[item];
-panel.innerHTML='<div class="panel-top"><b>⚡ Richtig oder falsch?</b><span class="pill">Aussage '+(round+1)+' · +10 Punkte</span></div>'+progress(round%statements.length,statements.length)+'<div class="question">Stimmt diese Aussage?</div><div class="visual"><div style="text-align:center;max-width:520px"><div style="font-size:3rem">💭</div><strong style="font-size:1.25rem">'+s[0]+'</strong></div></div><div class="choices"><button class="choice" data-v="true">✓ Richtig</button><button class="choice" data-v="false">✕ Falsch</button></div><div id="feedback"></div><div class="actions"><button class="primary" id="next" disabled>Nächste Aussage →</button></div>';
+if(round>=truefalseOrder.length){finishGame("Richtig-oder-falsch-Runde geschafft!");return}
+answered=false;const s=statements[truefalseOrder[round]];
+panel.innerHTML='<div class="panel-top"><b>⚡ Richtig oder falsch?</b><span class="pill">Frage '+(round+1)+' von 4 · +10 Punkte</span></div>'+progress(round,4)+'<div class="question">Stimmt diese Aussage?</div><div class="visual"><div style="text-align:center;max-width:520px"><div style="font-size:3rem">💭</div><strong style="font-size:1.25rem">'+s[0]+'</strong></div></div><div class="choices"><button class="choice" data-v="true">✓ Richtig</button><button class="choice" data-v="false">✕ Falsch</button></div><div id="feedback"></div><div class="actions"><button class="primary" id="next" disabled>Nächste Aussage →</button></div>';
 panel.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=(b.dataset.v==="true")===s[1];b.classList.add(ok?"correct":"wrong");if(!ok)panel.querySelector('[data-v="'+s[1]+'"]').classList.add("correct");if(ok)addScore(10);document.getElementById("feedback").innerHTML='<div class="feedback '+(ok?"good":"bad")+'">'+(ok?"Richtig! +10 Punkte.":"Leider falsch.")+' '+s[2]+'</div>';document.getElementById("next").disabled=false});
-document.getElementById("next").onclick=()=>{round++;answered=false;render()};
+document.getElementById("next").onclick=()=>{round++;truefalse()};
 }
 function challenge(){
-if(round===0||challengeOrder.length===0)challengeOrder=shuffle([...Array(forms.length).keys()]);
-const item=challengeOrder[round%challengeOrder.length];
-panel.innerHTML='<div class="panel-top"><b>🏆 Werkstatt-Challenge</b><span class="pill" id="clock">⏱ 30 Sekunden</span></div>'+progress(round%7,7)+'<div class="question">Welche Formveränderung wird beschrieben?</div><div class="visual"><div style="text-align:center;max-width:560px"><div style="font-size:2.5rem">🛠️</div><strong style="font-size:1.18rem">'+forms[item].clue+'</strong></div></div><div class="choices">'+shuffle(forms.map((f,i)=>i)).map(i=>'<button class="choice" data-i="'+i+'">'+forms[i].name+'</button>').join('')+'</div><div id="feedback"></div><div class="actions"><button class="primary" id="next" disabled>Nächste Aufgabe →</button></div>';
-timeLeft=30;answered=false;document.getElementById("clock").textContent="⏱ "+timeLeft+" Sekunden";timer=setInterval(()=>{timeLeft--;const c=document.getElementById("clock");if(c)c.textContent="⏱ "+timeLeft+" Sekunden";if(timeLeft<=0){clearInterval(timer);if(!answered){answered=true;panel.querySelectorAll(".choice").forEach(x=>x.disabled=true);document.getElementById("feedback").innerHTML='<div class="feedback bad">Zeit abgelaufen! Gesucht war: '+forms[item].name+'.</div>';document.getElementById("next").disabled=false}}},1000);
+if(round>=challengeOrder.length){finishGame("Werkstatt-Challenge geschafft!");return}
+const item=challengeOrder[round];
+panel.innerHTML='<div class="panel-top"><b>🏆 Werkstatt-Challenge</b><span class="pill" id="clock">⏱ 30 Sekunden</span></div>'+progress(round,4)+'<div class="question">Welche Formveränderung wird beschrieben?</div><div class="visual"><div style="text-align:center;max-width:560px"><div style="font-size:2.5rem">🛠️</div><strong style="font-size:1.18rem">'+forms[item].clue+'</strong></div></div><div class="choices">'+shuffle(forms.map((f,i)=>i)).map(i=>'<button class="choice" data-i="'+i+'">'+forms[i].name+'</button>').join('')+'</div><div id="feedback"></div><div class="actions"><button class="primary" id="next" disabled>Nächste Aufgabe →</button></div>';
+timeLeft=30;answered=false;document.getElementById("clock").textContent="⏱ "+timeLeft+" Sekunden";timer=setInterval(()=>{timeLeft--;const clock=document.getElementById("clock");if(clock)clock.textContent="⏱ "+timeLeft+" Sekunden";if(timeLeft<=0){clearInterval(timer);if(!answered){answered=true;panel.querySelectorAll(".choice").forEach(x=>x.disabled=true);document.getElementById("feedback").innerHTML='<div class="feedback bad">Zeit abgelaufen! Gesucht war: '+forms[item].name+'.</div>';document.getElementById("next").disabled=false}}},1000);
 panel.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;clearInterval(timer);const ok=+b.dataset.i===item;b.classList.add(ok?"correct":"wrong");if(!ok)panel.querySelector('[data-i="'+item+'"]').classList.add("correct");if(ok){addScore(15);document.getElementById("feedback").innerHTML='<div class="feedback good">Treffer! +15 Punkte. '+forms[item].desc+'</div>'}else document.getElementById("feedback").innerHTML='<div class="feedback bad">Nicht ganz. Richtig ist '+forms[item].name+'. '+forms[item].desc+'</div>';document.getElementById("next").disabled=false});
-document.getElementById("next").onclick=()=>{clearInterval(timer);round++;if(round%7===0)challengeOrder=shuffle([...Array(forms.length).keys()]);render()};
+document.getElementById("next").onclick=()=>{clearInterval(timer);round++;challenge()};
 }
 render();
 </script>
