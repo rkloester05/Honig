@@ -68,10 +68,29 @@ document.querySelectorAll(".game-card").forEach(b=>b.addEventListener("click",()
 function render(){clearInterval(timer);if(mode==="recognize")recognize();if(mode==="match")match();if(mode==="truefalse")truefalse();if(mode==="challenge")challenge()}
 function recognize(){
 answered=false;
-const item=round%forms.length,opts=shuffle([item,...shuffle(forms.map((f,i)=>i).filter(i=>i!==item)).slice(0,3)]);
-panel.innerHTML='<div class="panel-top"><b>🔎 Formen-Detektiv</b><span class="pill">Aufgabe '+(round+1)+' · +10 Punkte</span></div>'+progress(round%7,7)+'<div class="question">Welche Formveränderung siehst du an der blau markierten Stelle?</div><div class="visual">'+blockShape(item)+'</div><div class="choices">'+opts.map(i=>'<button class="choice" data-i="'+i+'">'+forms[i].name+'</button>').join('')+'</div><div id="feedback"></div><div class="actions"><button class="primary" id="next" disabled>Weiter →</button></div>';
-panel.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=+b.dataset.i===item;b.classList.add(ok?"correct":"wrong");if(!ok)panel.querySelector('[data-i="'+item+'"]').classList.add("correct");if(ok)addScore(10);document.getElementById("feedback").innerHTML='<div class="feedback '+(ok?"good":"bad")+'">'+(ok?"Richtig! +10 Punkte.":"Noch nicht ganz. Richtig ist: "+forms[item].name+".")+'<br>'+forms[item].desc+'</div>';document.getElementById("next").disabled=false});
-document.getElementById("next").onclick=()=>{round++;render()};
+const item=round%forms.length;
+const opts=shuffle([item,...shuffle(forms.map((f,i)=>i).filter(i=>i!==item)).slice(0,3)]);
+panel.innerHTML='<div class="panel-top"><b>🔎 Formen-Detektiv</b><span class="pill">Aufgabe '+(round+1)+' · +10 Punkte</span></div>'+progress(round%7,7)+'<div class="question">Welche Formveränderung siehst du an der blau markierten Stelle?</div><div class="visual">'+blockShape(item)+'</div><div class="choices">'+opts.map(i=>'<button type="button" class="choice" data-i="'+i+'">'+forms[i].name+'</button>').join('')+'</div><div id="feedback"></div><div class="actions"><button type="button" class="primary" id="next" disabled>Weiter →</button></div>';
+const nextBtn=panel.querySelector('#next');
+panel.querySelectorAll('.choice').forEach(btn=>{
+btn.addEventListener('click',()=>{
+if(answered)return;
+answered=true;
+const correct=Number(btn.dataset.i)===item;
+btn.classList.add(correct?'correct':'wrong');
+if(!correct)panel.querySelector('.choice[data-i="'+item+'"]').classList.add('correct');
+if(correct)addScore(10);
+panel.querySelector('#feedback').innerHTML='<div class="feedback '+(correct?'good':'bad')+'">'+(correct?'Richtig! +10 Punkte.':'Noch nicht ganz. Richtig ist: '+forms[item].name+'.')+'<br>'+forms[item].desc+'</div>';
+nextBtn.disabled=false;
+nextBtn.textContent='Nächste Aufgabe →';
+});
+});
+nextBtn.addEventListener('click',(event)=>{
+event.preventDefault();
+if(!answered)return;
+round++;
+recognize();
+});
 }
 function match(){
 const left=shuffle(forms.map((f,i)=>i)),right=shuffle(forms.map((f,i)=>i));
