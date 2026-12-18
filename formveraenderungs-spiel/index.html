@@ -13,7 +13,7 @@
 </head>
 <body>
 <header class="top"><div class="brand">FORMEN<span>.</span>CHECK</div><small>Technik & CAD · Realschule · 8. Klasse</small></header>
-<section class="hero"><div class="hero-in"><div class="eyebrow">Technik verstehen · Formen erkennen</div><h1>Entdecke die Formen am Werkstück!</h1><p>Lerne sieben wichtige Formveränderungen kennen. Schau dir einfache Werkstücke an, erkenne die Unterschiede und sammle Punkte in vier Spielen.</p><div class="stats"><div class="stat"><b>7</b><small>Formveränderungen</small></div><div class="stat"><b>4</b><small>Spielmodi</small></div><div class="stat"><b id="scoreTop">0</b><small>Deine Punkte</small></div></div></div></section>
+<section class="hero"><div class="hero-in"><div class="eyebrow">Technik verstehen · Formen erkennen</div><h1>Entdecke die Formen am Werkstück!</h1><p>Lerne sechs wichtige Formveränderungen kennen. Schau dir einfache Werkstücke an, erkenne die Unterschiede und sammle Punkte in vier Spielen.</p><div class="stats"><div class="stat"><b>6</b><small>Formveränderungen</small></div><div class="stat"><b>4</b><small>Spielmodi</small></div><div class="stat"><b id="scoreTop">0</b><small>Deine Punkte</small></div></div></div></section>
 <main class="main">
 <div class="section-head"><div><div class="eyebrow" style="color:#4779e6">Wähle dein Spiel</div><h2>Die vier Spiele</h2></div><span class="muted">Starte mit einem Spiel deiner Wahl.</span></div>
 <div class="games" id="gameMenu">
@@ -30,8 +30,7 @@ const forms=[
 {name:"Abschrägung",desc:"Eine scharfe Kante wird durch eine schräge Fläche ersetzt. Die Kante ist nun abgeschrägt.",clue:"Die Kante ist nicht mehr rechtwinklig, sondern verläuft schräg.",symbol:"▱"},
 {name:"Stufe",desc:"Zwei Flächen liegen auf unterschiedlicher Höhe. Dazwischen entsteht ein Absatz.",clue:"Am Werkstück entsteht ein Absatz mit zwei unterschiedlichen Höhen.",symbol:"⌐"},
 {name:"Durchbruch",desc:"Das Loch geht komplett durch das Werkstück hindurch.",clue:"Man kann durch das Werkstück hindurchsehen.",symbol:"▣"},
-{name:"Innenrundung",desc:"Eine Ecke auf der Innenseite wird rund statt spitz.",clue:"Die Rundung liegt in einer nach innen gerichteten Ecke.",symbol:"◜"},
-{name:"Außenrundung",desc:"Eine Kante an der Außenseite wird abgerundet.",clue:"Die scharfe äußere Kante ist weich/rund ausgeführt.",symbol:"◝"},
+{name:"Abrundung",desc:"Eine scharfe Kante oder Ecke wird durch einen gleichmäßig runden Übergang ersetzt.",clue:"An der Kante ist ein gleichmäßig runder Übergang zu erkennen.",symbol:"◜"},
 {name:"Nut",desc:"In die Oberfläche wird eine längliche Rille eingearbeitet.",clue:"Es entsteht eine längliche Rille oder ein Kanal in der Oberfläche.",symbol:"▤"},
 {name:"Bohrung",desc:"Mit einem Bohrer wird ein rundes Loch in das Werkstück gebohrt.",clue:"Eine runde, meist zylindrische Öffnung entsteht durch Bohren.",symbol:"⊙"}
 ];
@@ -40,8 +39,7 @@ const statements=[
 ["Bei einer Bohrung entsteht immer eine eckige Öffnung.",false,"Eine typische Bohrung ist rund und zylindrisch."],
 ["Eine Abschrägung ersetzt eine scharfe Kante durch eine schräge Fläche.",true,"Genau: Die Kante wird durch eine schräge Fläche gebrochen."],
 ["Ein Durchbruch endet im Inneren des Werkstücks.",false,"Ein Durchbruch geht vollständig durch das Werkstück. Eine Sackbohrung endet dagegen im Werkstück."],
-["Eine Innenrundung liegt an einer nach innen gerichteten Ecke.",true,"Richtig: Der Radius rundet eine innenliegende Ecke ab."],
-["Eine Außenrundung macht eine äußere Kante scharfkantiger.",false,"Eine Außenrundung rundet die äußere Kante ab."],
+["Bei einer Abrundung wird eine scharfe Kante durch einen runden Übergang ersetzt.",true,"Richtig: Die Kante erhält einen gleichmäßig runden Übergang."] ,
 ["Eine Stufe erzeugt einen Absatz zwischen zwei Flächen.",true,"Richtig: Zwei Flächen liegen auf unterschiedlichen Höhen."]
 ];
 let score=0,mode="recognize",round=0,answered=false,selectedLeft=null,matched=new Set(),timer=null,timeLeft=30,challengeOrder=[],recognizeOrder=[],truefalseOrder=[],matchIds=[];
@@ -56,10 +54,9 @@ switch(kind){
 case 0:extra='<path d="M65 35 L95 35 L65 65 Z" fill="#4779e6" stroke="#30445f" stroke-width="2"/>';break;
 case 1:extra='<path d="M65 35 H180 V75 H325 V165 H65 Z" fill="#dbe5f2" stroke="#30445f" stroke-width="3"/><path d="M180 35 V75 H325" fill="none" stroke="#4779e6" stroke-width="8"/>';break;
 case 2:extra='<rect x="165" y="70" width="65" height="65" fill="#f5f8fc" stroke="#4779e6" stroke-width="4"/>';break;
-case 3:common='';extra='<path d="M65 35 H165 V85 Q165 100 180 100 H325 V165 H65 Z" fill="#dbe5f2" stroke="#30445f" stroke-width="3"/><path d="M165 85 Q165 100 180 100" fill="none" stroke="#4779e6" stroke-width="7"/><text x="205" y="125" font-size="12" fill="#4779e6">Innenecke</text>';break;
-case 4:common='';extra='<path d="M65 35 H295 Q325 35 325 65 V165 H65 Z" fill="#dbe5f2" stroke="#30445f" stroke-width="3"/><path d="M295 35 Q325 35 325 65" fill="none" stroke="#4779e6" stroke-width="7"/>';break;
-case 5:extra='<rect x="65" y="35" width="260" height="130" fill="#dbe5f2" stroke="#30445f" stroke-width="3"/><path d="M145 35 V90 H245 V35" fill="none" stroke="#4779e6" stroke-width="9"/>';break;
-case 6:extra='<circle cx="195" cy="100" r="34" fill="#f5f8fc" stroke="#4779e6" stroke-width="5"/><ellipse cx="195" cy="100" rx="34" ry="12" fill="none" stroke="#30445f" stroke-width="2" opacity=".45"/>';break;
+case 3:common='';extra='<path d="M65 35 H285 Q325 35 325 75 V165 H65 Z" fill="#dbe5f2" stroke="#30445f" stroke-width="3"/><path d="M285 35 Q325 35 325 75" fill="none" stroke="#4779e6" stroke-width="7"/>';break;
+case 4:extra='<rect x="65" y="35" width="260" height="130" fill="#dbe5f2" stroke="#30445f" stroke-width="3"/><path d="M145 35 V90 H245 V35" fill="none" stroke="#4779e6" stroke-width="9"/>';break;
+case 5:extra='<circle cx="195" cy="100" r="34" fill="#f5f8fc" stroke="#4779e6" stroke-width="5"/><ellipse cx="195" cy="100" rx="34" ry="12" fill="none" stroke="#30445f" stroke-width="2" opacity=".45"/>';break;
 }
 return '<svg viewBox="0 0 390 200" role="img" aria-label="Schematische Werkstückzeichnung">'+common+extra+'<text x="195" y="190" font-size="11" text-anchor="middle" fill="#68758a">Schematische Darstellung</text></svg>';
 }
