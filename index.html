@@ -1,120 +1,62 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Entdecke die faszinierende Welt der Honigbienen und erfahre, wie aus Blütennektar köstlicher Honig entsteht.">
-  <title>Honig – Die Welt der Bienen</title>
-  <style>
-    :root{--honey:#e5a900;--gold:#f5c84c;--ink:#29251d;--cream:#fff9eb;--muted:#756c5b;--green:#536747}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65}
-    header{position:sticky;top:0;z-index:10;background:rgba(255,249,235,.95);backdrop-filter:blur(10px);border-bottom:1px solid #eadfca}
-    nav{max-width:1100px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{font-size:1.35rem;font-weight:800;letter-spacing:.3px;color:var(--ink);text-decoration:none}.brand span{color:var(--honey)}
-    nav ul{display:flex;gap:24px;list-style:none;padding:0;margin:0}nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}nav a:hover{color:#b47e00}
-    .hero{background:linear-gradient(115deg,rgba(35,31,22,.82),rgba(35,31,22,.25)),url('https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=1800&q=85') center/cover;min-height:570px;display:flex;align-items:center;color:white}
-    .hero-inner{max-width:1100px;width:100%;margin:auto;padding:85px 22px}.eyebrow{text-transform:uppercase;letter-spacing:3px;font-weight:700;color:#ffd86c;font-size:.8rem}
-    h1{font-size:clamp(2.8rem,7vw,5.5rem);line-height:1.05;max-width:700px;margin:15px 0 22px}.hero p{font-size:1.2rem;max-width:570px;color:#fff9e9}
-    .button{display:inline-block;margin-top:18px;background:var(--gold);color:#29251d;padding:13px 23px;border-radius:30px;text-decoration:none;font-weight:800;transition:.2s}.button:hover{transform:translateY(-2px);background:#ffda70}
-    section{padding:78px 22px}.wrap{max-width:1100px;margin:auto}.section-tag{color:#a87900;font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}
-    h2{font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:9px 0 18px} .intro{max-width:720px;color:var(--muted);font-size:1.08rem}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:35px}.card{background:white;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(54,43,20,.07)}.card img{width:100%;height:205px;object-fit:cover;display:block}.card-body{padding:22px}.card h3{margin:0 0 8px;font-size:1.25rem}.card p{margin:0;color:var(--muted)}
-    .process{background:#f3ead7}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:35px}.step{background:var(--cream);padding:23px;border-radius:16px;border:1px solid #e9ddc5}.number{width:38px;height:38px;border-radius:50%;background:var(--honey);display:grid;place-items:center;font-weight:900;margin-bottom:13px}.step h3{margin:0 0 8px}.step p{margin:0;color:var(--muted);font-size:.95rem}
-    .fact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.fact img{width:100%;height:370px;object-fit:cover;border-radius:22px}.fact-list{padding:0;list-style:none}.fact-list li{padding:12px 0;border-bottom:1px solid #e8ddc9}.fact-list strong{color:#9b7000}
-    .cta{background:var(--green);color:white;text-align:center}.cta p{max-width:650px;margin:0 auto;color:#e8eddf}.cta h2{color:white}
-    footer{background:#29251d;color:#e8dfce;padding:27px 22px;text-align:center;font-size:.9rem}footer p{margin:4px}
-    @media(max-width:760px){nav{align-items:flex-start;flex-direction:column;gap:8px}nav ul{gap:15px;flex-wrap:wrap}.hero{min-height:510px}.cards{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.fact{grid-template-columns:1fr}.fact img{height:280px}section{padding:58px 20px}}
-    @media(max-width:430px){nav ul{gap:11px}nav a{font-size:.88rem}.steps{grid-template-columns:1fr}.hero-inner{padding-top:65px;padding-bottom:65px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6edda">
+<meta name="description" content="Regionaler Honig aus Münnerstadt – handwerklich geimkert von Imkerei Klöster.">
+<title>Imkerei Klöster | Honig aus Münnerstadt</title>
+<style>
+:root{--cream:#f8f3e8;--paper:#fffdf7;--ink:#28251e;--muted:#716b5d;--gold:#d99a22;--gold2:#f0c66c;--green:#59684b;--line:#e7decd;--red:#9c4e3d}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 'Trebuchet MS',Arial,sans-serif}a{color:inherit}img{max-width:100%;display:block}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:#fffdf5ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:900;letter-spacing:.04em}.brand img{width:47px;height:56px;object-fit:contain}.brand span{font-size:1.08rem}.navlinks{display:flex;gap:25px;align-items:center}.navlinks a{text-decoration:none;font-weight:700;font-size:.94rem}.navlinks a:hover{color:#a76c09}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:999px;padding:12px 21px;background:var(--gold);color:#241e12;font-weight:800;cursor:pointer;transition:.2s}.nav-cta:hover,.btn:hover{transform:translateY(-2px);background:var(--gold2)}
+.hero{padding:65px 0 76px;background:radial-gradient(ellipse at 82% 18%,#f1dba8 0,transparent 33%),linear-gradient(135deg,#f9f2df,#eee2c6)}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:60px}.eyebrow{font-size:.76rem;letter-spacing:.19em;text-transform:uppercase;font-weight:900;color:#9b6b16}.hero h1{font:700 clamp(2.7rem,6vw,5rem)/1.02 Georgia,serif;letter-spacing:-.04em;margin:15px 0 22px;max-width:670px}.hero h1 em{font-weight:400;color:#a86f12}.hero p{font-size:1.12rem;color:#5e584c;max-width:560px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:27px}.btn-outline{background:transparent;border:1px solid #bcae91;text-decoration:none;border-radius:999px;padding:11px 20px;font-weight:800}.hero-photo{min-height:440px;border-radius:48% 48% 24px 24px;background:linear-gradient(145deg,#dfc58e,#a9a27b);padding:16px;box-shadow:0 24px 55px #604b2024}.photo-placeholder{height:100%;min-height:408px;border:1.5px dashed #fff8;border-radius:inherit;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;color:#fffdf5}.photo-placeholder b{font:700 1.4rem Georgia,serif}.photo-placeholder span{font-size:.9rem;max-width:220px}
+section{padding:82px 0}.section-head{max-width:720px;margin-bottom:35px}.kicker{color:#a87313;text-transform:uppercase;font-size:.75rem;letter-spacing:.17em;font-weight:900}.section-head h2,.split h2{font:700 clamp(2.1rem,4vw,3.35rem)/1.08 Georgia,serif;letter-spacing:-.025em;margin:10px 0 15px}.section-head p{color:var(--muted);font-size:1.05rem;margin:0}
+.products{background:#fffdf7}.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.product{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px #44361a0b;display:flex;flex-direction:column}.product-photo{height:230px;background:linear-gradient(140deg,#f2e4c5,#d8b66f);display:grid;place-items:center;position:relative;overflow:hidden}.product-photo:before{content:"";position:absolute;width:135px;height:165px;border-radius:23px 23px 34px 34px;background:#fff8e9;box-shadow:inset 0 -18px #e6b849,0 13px 22px #59451c2b;border:1px solid #d6c59e}.product-photo:after{content:"";position:absolute;width:92px;height:18px;border-radius:5px 5px 3px 3px;background:#6c5835;top:calc(50% - 95px)}.product-photo small{position:absolute;z-index:1;top:calc(50% - 9px);font:700 1rem Georgia,serif;color:#76501a;text-align:center;max-width:105px}.photo-note{position:absolute;bottom:10px;right:13px;font-size:.68rem;color:#78684c}.product-body{padding:22px;display:flex;flex-direction:column;flex:1}.product-type{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#9a6d1d;font-weight:900}.product h3{font:700 1.5rem Georgia,serif;margin:5px 0 8px}.product-desc{color:var(--muted);font-size:.92rem;margin:0 0 15px}.prices{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 16px}.price{background:#f8f1e2;border-radius:9px;padding:7px 10px;font-weight:800;font-size:.88rem}.ingredients{font-size:.82rem;color:#696252;border-top:1px solid var(--line);padding-top:13px;margin-top:auto}.ingredients b{color:#4a4337}.orders{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.order{display:inline-flex;justify-content:center;text-decoration:none;border-radius:999px;background:var(--green);color:white;padding:9px 14px;font-size:.82rem;font-weight:800}.order:hover{background:#43513a}.sold{display:inline-flex;background:#f4e4df;color:var(--red);padding:8px 13px;border-radius:999px;font-size:.8rem;font-weight:900}.season{background:#f3ead8}.season .product-grid{grid-template-columns:repeat(3,1fr)}.season .product-photo{background:linear-gradient(140deg,#e7d4b4,#bd9c6a)}.season .product{opacity:.94}.season-note{font-size:.9rem;color:var(--muted);margin-top:20px}
+.about{background:#fffdf7}.split{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.portrait{min-height:410px;border-radius:22px;background:linear-gradient(145deg,#e7d6b1,#b7a77b);padding:15px}.portrait .photo-placeholder{min-height:380px;border-radius:14px}.split p{color:var(--muted)}.facts{display:flex;gap:14px;flex-wrap:wrap;margin-top:25px}.fact{background:#f5eddd;padding:12px 16px;border-radius:12px}.fact strong{display:block;font:700 1.5rem Georgia,serif;color:#8f6318}.fact span{font-size:.8rem;color:var(--muted)}
+.breeding{background:#eaeedc}.breeding-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}.breeding-photo{min-height:350px;background:linear-gradient(145deg,#c9d0ad,#84936c);padding:15px;border-radius:22px}.breeding-photo .photo-placeholder{min-height:320px;border-radius:14px}.breeding h2{font:700 clamp(2.1rem,4vw,3.25rem)/1.08 Georgia,serif;margin:10px 0 15px}.breeding p{color:#59614f}
+.contact{background:#34392d;color:#fffaf0;text-align:center}.contact h2{font:700 clamp(2.1rem,4vw,3.3rem)/1.1 Georgia,serif;margin:10px 0 15px}.contact p{max-width:620px;margin:0 auto 25px;color:#e3e3d5}.contact .btn{background:var(--gold2)}footer{padding:27px 0;background:#25291f;color:#e8e3d7;font-size:.85rem}footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}footer a{color:#f2d18a}
+@media(max-width:850px){.hero-grid,.split,.breeding-grid{grid-template-columns:1fr;gap:30px}.hero-photo{min-height:330px;max-width:580px;width:100%;margin:auto}.photo-placeholder{min-height:298px}.product-grid,.season .product-grid{grid-template-columns:repeat(2,1fr)}.portrait{min-height:330px}.portrait .photo-placeholder{min-height:300px}.breeding-photo{min-height:300px}.breeding-photo .photo-placeholder{min-height:270px}}
+@media(max-width:600px){.wrap{width:min(100% - 32px,1120px)}nav{min-height:68px}.brand img{width:38px;height:46px}.brand span{font-size:.95rem}.navlinks{gap:12px}.navlinks a{font-size:.78rem}.nav-cta{display:none}.hero{padding:48px 0 55px}.hero-grid{gap:28px}.hero-photo{min-height:285px;border-radius:40% 40% 18px 18px}.photo-placeholder{min-height:253px}section{padding:60px 0}.product-grid,.season .product-grid{grid-template-columns:1fr}.product-photo{height:220px}.section-head{margin-bottom:26px}.portrait{min-height:280px}.portrait .photo-placeholder{min-height:250px}.breeding-photo{min-height:260px}.breeding-photo .photo-placeholder{min-height:230px}}
+</style>
 </head>
 <body>
-  <header>
-    <nav aria-label="Hauptnavigation">
-      <a class="brand" href="#">🍯 HONIG<span>.</span></a>
-      <ul>
-        <li><a href="#bienen">Die Bienen</a></li>
-        <li><a href="#honig">Honigproduktion</a></li>
-        <li><a href="#wissen">Schon gewusst?</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-inner">
-        <div class="eyebrow">Kleine Tiere. Große Leistung.</div>
-        <h1>Ein Wunder der Natur – von der Blüte ins Glas.</h1>
-        <p>Honig ist viel mehr als ein süßer Brotaufstrich. Hinter jedem Glas steckt die beeindruckende Arbeit tausender Bienen.</p>
-        <a class="button" href="#honig">Entdecke die Honigwelt</a>
-      </div>
-    </section>
-
-    <section id="bienen">
-      <div class="wrap">
-        <div class="section-tag">Das Leben im Bienenstock</div>
-        <h2>Ein Volk, eine gemeinsame Aufgabe.</h2>
-        <p class="intro">Honigbienen leben in einem faszinierenden Sozialstaat. Jede Biene erfüllt bestimmte Aufgaben – gemeinsam sorgen sie für den Fortbestand ihres Volkes.</p>
-        <div class="cards">
-          <article class="card">
-            <img src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80" alt="Honigbienen auf einer Wabe">
-            <div class="card-body"><h3>Die Arbeiterinnen</h3><p>Sie sammeln Nektar und Pollen, pflegen die Brut, bauen Waben und halten den Bienenstock sauber.</p></div>
-          </article>
-          <article class="card">
-            <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=80" alt="Biene auf einer Blüte">
-            <div class="card-body"><h3>Die Königin</h3><p>Sie ist das einzige voll entwickelte Weibchen, das im Volk regelmäßig Eier legt und so für Nachwuchs sorgt.</p></div>
-          </article>
-          <article class="card">
-            <img src="https://images.unsplash.com/photo-1471943311424-646960669fbc?auto=format&fit=crop&w=900&q=80" alt="Bienenwabe mit goldgelbem Honig">
-            <div class="card-body"><h3>Die Drohnen</h3><p>Die männlichen Bienen heißen Drohnen. Ihre wichtigste Aufgabe ist die Begattung junger Königinnen.</p></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="process" id="honig">
-      <div class="wrap">
-        <div class="section-tag">Vom Nektar zum Honig</div>
-        <h2>So entsteht unser Honig.</h2>
-        <p class="intro">Die Herstellung von Honig ist Teamarbeit: Bienen sammeln Blütennektar, verarbeiten ihn im Stock und lagern ihn als Vorrat ein.</p>
-        <div class="steps">
-          <article class="step"><div class="number">1</div><h3>Sammeln</h3><p>Die Sammelbienen fliegen Blüten an und nehmen mit ihrem Rüssel Nektar auf. Dabei bestäuben sie viele Pflanzen.</p></article>
-          <article class="step"><div class="number">2</div><h3>Weitergeben</h3><p>Im Bienenstock geben sie den Nektar an Stockbienen weiter. Enzyme verändern dabei seine Zusammensetzung.</p></article>
-          <article class="step"><div class="number">3</div><h3>Trocknen</h3><p>Durch häufiges Umlagern und Fächeln mit den Flügeln verdunstet Wasser. Der Nektar wird dickflüssiger.</p></article>
-          <article class="step"><div class="number">4</div><h3>Verdeckeln</h3><p>Ist der Honig reif, verschließen die Bienen die gefüllten Wabenzellen mit einem dünnen Wachsdeckel.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="wissen">
-      <div class="wrap fact">
-        <div>
-          <div class="section-tag">Kleine Honig-Fakten</div>
-          <h2>Beeindruckende Bestäuber.</h2>
-          <p class="intro">Bienen sind nicht nur Honigproduzenten. Als Bestäuber leisten sie einen wichtigen Beitrag zur Vielfalt unserer Pflanzenwelt und zur Ernte vieler Nutzpflanzen.</p>
-          <ul class="fact-list">
-            <li><strong>Orientierung:</strong> Bienen können sich mithilfe der Sonne und ihres Orientierungssinns zurechtfinden.</li>
-            <li><strong>Kommunikation:</strong> Mit dem Schwänzeltanz zeigen sie anderen Bienen, wo Futter zu finden ist.</li>
-            <li><strong>Vorrat:</strong> Honig dient dem Bienenvolk als energiereiche Nahrung, besonders in Zeiten ohne Blüten.</li>
-            <li><strong>Bestäubung:</strong> Beim Blütenbesuch übertragen Bienen Pollen und ermöglichen so die Bildung vieler Früchte und Samen.</li>
-          </ul>
-        </div>
-        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1100&q=85" alt="Bunte Blüten als Nahrungsquelle für Bienen">
-      </div>
-    </section>
-
-    <section class="cta">
-      <div class="wrap">
-        <div class="section-tag" style="color:#f7d36b">Schütze die Bienen</div>
-        <h2>Ein bienenfreundlicher Garten hilft.</h2>
-        <p>Pflanze heimische, möglichst ungefüllte Blüten, verzichte auf unnötige Pflanzenschutzmittel und biete vom Frühjahr bis in den Herbst Nahrung an. So kannst du Bienen und anderen Bestäubern helfen.</p>
-        <a class="button" href="#bienen">Mehr über Bienen erfahren</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p><strong>HONIG.</strong> – Einblicke in die faszinierende Welt der Bienen</p>
-    <p>Mit Liebe zur Natur und zum Handwerk.</p>
-  </footer>
-</body>
-</html>
+<header><nav class="wrap">
+<a class="brand" href="#start"><img src="assets/logo.svg" alt="Logo Imkerei Klöster"><span>IMKEREI KLÖSTER</span></a>
+<div class="navlinks"><a href="#honig">Honig</a><a href="#ueber-mich">Über mich</a><a href="#zucht">Königinnenzucht</a></div>
+<a class="nav-cta" href="#honig">Honig entdecken</a>
+</nav></header>
+<main>
+<section class="hero" id="start"><div class="wrap hero-grid">
+<div><div class="eyebrow">Regional · Handwerklich · Aus Münnerstadt</div><h1>Ein Stück Natur. <em>Direkt aus dem Bienenstock.</em></h1>
+<p>Herzlich willkommen bei der Imkerei Klöster. Mit viel Freude an der Imkerei und einem Blick fürs Detail entsteht hier regionaler Honig aus Münnerstadt.</p>
+<div class="hero-actions"><a class="btn" href="#honig">Unsere Honige entdecken</a><a class="btn-outline" href="#ueber-mich">Lerne mich kennen</a></div></div>
+<div class="hero-photo"><div class="photo-placeholder"><b>Hier kommt dein Imkerfoto hin</b><span>Ein Porträt von dir – am besten mit Bienenstand oder Bienenbeute.</span></div></div>
+</div></section>
+<section class="products" id="honig"><div class="wrap">
+<div class="section-head"><div class="kicker">Aus Münnerstadt für deinen Frühstückstisch</div><h2>Unsere Honige</h2><p>Jede Ernte schmeckt ein wenig anders. Entdecke unsere Frühjahrs- und Sommertracht sowie die besonderen Kreationen zur Weihnachtszeit.</p></div>
+<div class="product-grid">
+<article class="product"><div class="product-photo"><small>Frühjahrs-<br>tracht</small><span class="photo-note">Produktfoto folgt</span></div><div class="product-body"><div class="product-type">Klassischer Honig</div><h3>Frühjahrstracht</h3><p class="product-desc">Milder Honig aus der ersten Ernte des Jahres.</p><div class="prices"><span class="price">500 g · 6 €</span><span class="price">250 g · 4 €</span></div><div class="ingredients"><b>Größen:</b> 500-g- und 250-g-Glas.</div><div class="orders"><a class="order" href="mailto:kloester.honig@gmail.com?subject=Bestellanfrage%20Fr%C3%BChjahrstracht%20500g&body=Hallo%2C%0Aich%20m%C3%B6chte%20Fr%C3%BChjahrstracht%20(500-g-Glas)%20bestellen.%0A%0AMenge%3A%20">500 g bestellen</a><a class="order" href="mailto:kloester.honig@gmail.com?subject=Bestellanfrage%20Fr%C3%BChjahrstracht%20250g&body=Hallo%2C%0Aich%20m%C3%B6chte%20Fr%C3%BChjahrstracht%20(250-g-Glas)%20bestellen.%0A%0AMenge%3A%20">250 g bestellen</a></div></div></article>
+<article class="product"><div class="product-photo"><small>Sommer-<br>tracht</small><span class="photo-note">Produktfoto folgt</span></div><div class="product-body"><div class="product-type">Klassischer Honig</div><h3>Sommertracht</h3><p class="product-desc">Aromatischer Honig aus der sommerlichen Blütenvielfalt.</p><div class="prices"><span class="price">500 g · 6 €</span><span class="price">250 g · 4 €</span></div><div class="ingredients"><b>Größen:</b> 500-g- und 250-g-Glas.</div><div class="orders"><a class="order" href="mailto:kloester.honig@gmail.com?subject=Bestellanfrage%20Sommertracht%20500g&body=Hallo%2C%0Aich%20m%C3%B6chte%20Sommertracht%20(500-g-Glas)%20bestellen.%0A%0AMenge%3A%20">500 g bestellen</a><a class="order" href="mailto:kloester.honig@gmail.com?subject=Bestellanfrage%20Sommertracht%20250g&body=Hallo%2C%0Aich%20m%C3%B6chte%20Sommertracht%20(250-g-Glas)%20bestellen.%0A%0AMenge%3A%20">250 g bestellen</a></div></div></article>
+</div></div></section>
+<section class="season"><div class="wrap">
+<div class="section-head"><div class="kicker">Nur zur Weihnachtszeit</div><h2>Unsere winterlichen Spezialitäten</h2><p>Drei besondere Honigkreationen – fein abgestimmt und mit ausgewählten Zutaten veredelt.</p></div>
+<div class="product-grid">
+<article class="product"><div class="product-photo"><small>Süßer<br>Zauber</small><span class="photo-note">Produktfoto folgt</span></div><div class="product-body"><div class="product-type">Weihnachtsspezialität · 250 g</div><h3>Süßer Zauber</h3><p class="product-desc">Honig trifft auf Mandelmus und eine feine Zimtnote.</p><div class="prices"><span class="price">250 g · 6 €</span><span class="sold">Derzeit ausverkauft</span></div><div class="ingredients"><b>Zutaten:</b> Frühtrachthonig (79,5 %), Mandelmus (20 %), Zimt (0,5 %).</div></div></article>
+<article class="product"><div class="product-photo"><small>Beerige<br>Freude</small><span class="photo-note">Produktfoto folgt</span></div><div class="product-body"><div class="product-type">Weihnachtsspezialität · 250 g</div><h3>Beerige Freude</h3><p class="product-desc">Fruchtige Erdbeere und Himbeere mit Bourbon-Vanille.</p><div class="prices"><span class="price">250 g · 7 €</span><span class="sold">Derzeit ausverkauft</span></div><div class="ingredients"><b>Zutaten:</b> Frühtrachthonig (94,5 %), gefriergetrocknete Erdbeere (2,5 %), gefriergetrocknete Himbeere (2,5 %), Bourbon-Vanille (0,5 %).</div></div></article>
+<article class="product"><div class="product-photo"><small>Winter<br>Traum</small><span class="photo-note">Produktfoto folgt</span></div><div class="product-body"><div class="product-type">Weihnachtsspezialität · 250 g</div><h3>Winter Traum</h3><p class="product-desc">Würziger Honig mit einer aromatischen Lebkuchengewürz-Note.</p><div class="prices"><span class="price">250 g · 5 €</span><span class="sold">Derzeit ausverkauft</span></div><div class="ingredients"><b>Zutaten:</b> Frühtrachthonig (99 %), Gewürze: Zimt, Orangenschale, Koriander, Zitronenschale, Sternanis, Fenchel, Macis, Muskatnuss, Nelke, Kardamom, Anis, Piment, Ingwer und Pfeffer.</div></div></article>
+</div><p class="season-note">Die drei Weihnachtssorten sind momentan ausverkauft. Sobald sie wieder verfügbar sind, wird die Website aktualisiert.</p>
+</div></section>
+<section class="about" id="ueber-mich"><div class="wrap split">
+<div class="portrait"><div class="photo-placeholder"><b>Hier kommt ein weiteres Foto von dir hin</b><span>Zum Beispiel bei der Arbeit am Bienenvolk.</span></div></div>
+<div><div class="kicker">Der Imker hinter dem Honig</div><h2>Aus Leidenschaft für Bienen.</h2><p>Ich bin junger Hobbyimker aus Münnerstadt und imkere mittlerweile seit fünf Jahren. Was als Begeisterung für die faszinierende Welt der Honigbienen begonnen hat, ist zu einem festen Teil meines Alltags geworden.</p><p>Mit Sorgfalt begleite ich meine Bienenvölker durch das Jahr – vom ersten Frühjahrsflug bis zur Honigernte.</p><div class="facts"><div class="fact"><strong>5 Jahre</strong><span>Erfahrung in der Imkerei</span></div><div class="fact"><strong>Münnerstadt</strong><span>Meine Heimat und mein Standort</span></div></div></div>
+</div></section>
+<section class="breeding" id="zucht"><div class="wrap breeding-grid">
+<div class="breeding-photo"><div class="photo-placeholder"><b>Foto von deiner Königinnenzucht</b><span>Hier passt ein Bild mit einer Königin oder beim Umlarven.</span></div></div>
+<div><div class="kicker">Ein besonderer Teil des Imkerjahres</div><h2>Königinnenzucht im Frühjahr.</h2><p>Wenn im Frühling die Bienenvölker wieder richtig in Schwung kommen, beginnt für mich auch die Zeit der Königinnenzucht. Dabei ziehe ich junge Bienenköniginnen auf – ein spannender und anspruchsvoller Teil der Imkerei.</p><p>Die Königin ist das Herzstück eines Bienenvolkes. Ihre Aufzucht und Entwicklung zu begleiten, begeistert mich jedes Jahr aufs Neue.</p></div>
+</div></section>
+<section class="contact"><div class="wrap"><div class="kicker" style="color:#f0c66c">Fragen oder Bestellwunsch?</div><h2>Schreib mir gerne!</h2><p>Du interessierst dich für meinen Honig oder möchtest eine Bestellung anfragen? Sende mir einfach eine E-Mail. Gemeinsam können wir alles Weitere besprechen.</p><a class="btn" href="mailto:kloester.honig@gmail.com?subject=Anfrage%20Imkerei%20Kl%C3%B6ster">E-Mail schreiben</a></div></section>
+</main>
+<footer><div class="wrap"><span>© <span id="year"></span> Imkerei Klöster · Münnerstadt</span><a href="mailto:kloester.honig@gmail.com">kloester.honig@gmail.com</a></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>
